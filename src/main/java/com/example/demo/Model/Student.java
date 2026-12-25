@@ -6,7 +6,7 @@ import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class User {
+public class Student {
     private int ID;
     @NotEmpty(message = "First name field cannot be empty.")
     @Pattern(regexp = "^[a-zA-Z]$", message = "The first name must contain only letters.")
@@ -25,4 +25,7 @@ public class User {
     @NotEmpty(message = "Email field cannot be empty.")
     @Pattern(regexp = "^[a-zA-Z][a-zA-Z0-9._-]+@[a-zA-Z]+[.com]$", message = "Email address should be in the format 'user@example.com'.")
     private String email;
+    @Min(value = 1, message = "Minimum value of average GPA is '1.00'")
+    @Max(value = 5, message = "Maximum value of average GPA is '5.00'")
+    private double avrGPA;
 }

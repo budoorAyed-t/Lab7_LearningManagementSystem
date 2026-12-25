@@ -4,8 +4,6 @@ import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
-import java.time.LocalTime;
-
 @Data
 @AllArgsConstructor
 public class Course {
@@ -14,9 +12,9 @@ public class Course {
     @Pattern(regexp = "^[A-Za-z ]*$", message = "Title can only contains letters.")
     private String title;
     @NotEmpty(message = "Pupils number cannot be empty")
-    @Min(value = 0, message = "Pupils number must be 0 or above.")
+    @Min(value = 1, message = "Pupils number must be 1 or above.")
     @Max(value = 30, message = "Pupils number cannot exceeds 30.")
-    private int pupilsNumber;
+    private int attendance;
     @NotEmpty(message = "Weekday field cannot be empty.")
     @Pattern(regexp = "((?i)sunday(?-i))|((?i)monday(?-i))|((?i)tuesday(?-i))|((?i)wednesday(?-i))|((?i)thursday(?-i))",
             message = "Weekday accepts only the working week days: Sunday, Monday, Tuesday, Wednesday, and Thursday.")
